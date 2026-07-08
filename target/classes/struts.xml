@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+    "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+    <!-- Enable development mode for better error messages -->
+    <constant name="struts.devMode" value="true" />
+    
+    <!-- Package configuration -->
+    <package name="moviereview" extends="struts-default">
+        
+        <!-- Default action - shows add movie form -->
+        <action name="" class="com.moviereview.action.MovieAction">
+            <result name="input">/jsp/addMovie.jsp</result>
+        </action>
+        
+        <!-- Index action - shows add movie form -->
+        <action name="index" class="com.moviereview.action.MovieAction">
+            <result name="input">/jsp/addMovie.jsp</result>
+        </action>
+        
+        <!-- Action to add a movie -->
+        <action name="addMovie" class="com.moviereview.action.MovieAction" method="addMovie">
+            <result name="success">/jsp/addMovie.jsp</result>
+            <result name="input">/jsp/addMovie.jsp</result>
+        </action>
+        
+        <!-- Action to list all movies -->
+        <action name="listMovies" class="com.moviereview.action.MovieAction" method="listMovies">
+            <result name="list">/jsp/movieList.jsp</result>
+        </action>
+        
+        <!-- Action to filter movies by rating -->
+        <action name="filterMovies" class="com.moviereview.action.MovieAction" method="filterMovies">
+            <result name="filtered">/jsp/movieList.jsp</result>
+        </action>
+        
+    </package>
+</struts>
